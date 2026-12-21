@@ -20,11 +20,11 @@ Sorry. First actual project in Rust here. Let me know what to do better.
 ## Installation and configuration
 
 ```bash
-cargo install --git https://github.com/ackledotdev/lgm lgm
-# later:
-cargo install lgm   # Not published yet
+cargo install lgm-git
 # or
-cargo binstall lgm  # Not published yet
+cargo binstall lgm-git
+# or
+cargo install --git https://github.com/ackledotdev/lgm lgm-git
 ```
 
 ### Building from source

@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::env;
 use std::path::PathBuf;
 
-pub const PKG_NAME: &'static str = env!("CARGO_PKG_NAME");
+pub const PKG_NAME: &'static str = "lgm";
 pub const PKG_VER: &'static str = env!("CARGO_PKG_VERSION");
 
 pub fn build_version_string() -> String {

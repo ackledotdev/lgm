@@ -1,6 +1,6 @@
 [package]
-name = "lgm"
-version = "0.2.2-alpha"
+name = "lgm-git"
+version = "0.2.3-alpha"
 edition = "2024"
 description = "A simple CLI tool to manage Git repositories"
 repository = "https://github.com/ackledotdev/lgm"

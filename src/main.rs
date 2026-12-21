@@ -1,4 +1,4 @@
-use lgm::{
+use lgm_git::{
     FnReturn, commands, eprintln_full_help, eprintln_simple_help, println_full_help,
     println_version_string,
 };
