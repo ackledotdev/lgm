@@ -30,7 +30,7 @@ cargo binstall lgm  # Not published yet
 ### Building from source
 
 ```bash
-git clone https://github.com/ackledotdev/lgm && cd lgm && cargo build --release
+git clone https://github.com/ackledotdev/lgm && cd lgm && cargo build --release && cargo install --path .
 ```
 
 ### Shell integration setup
