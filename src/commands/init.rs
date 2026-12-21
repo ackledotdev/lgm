@@ -21,7 +21,7 @@ pub fn exec(shell: &String, alias: Option<&String>, cd_command: Option<&String>)
             println!(
                 "{}",
                 // Won't compile on Windows, skill issue
-                include_str!("../../shellinit/lgm.bash")
+                include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/shellinit/lgm.bash"))
                     .replace("%LGMCD_ALIAS%", alias)
                     .replace("%CD_COMMAND%", cd_command)
             );
