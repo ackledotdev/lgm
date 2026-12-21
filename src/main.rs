@@ -1,15 +1,18 @@
 use lgm::{
-    commands, eprintln_full_help, eprintln_simple_help, println_full_help, println_version_string,
+    FnReturn, commands, eprintln_full_help, eprintln_simple_help, println_full_help,
+    println_version_string,
 };
-use std::{env, process};
+use std::env;
 
 fn main() {
+    let mut ret: FnReturn = Ok(());
+
     let args: Vec<String> = env::args().collect();
     let arg_len = args.len() - 1;
 
     if arg_len < 1 {
         println_full_help();
-        process::exit(1);
+        std::process::exit(0);
     }
 
     match args.get(1).unwrap().as_str() {
@@ -20,31 +23,46 @@ fn main() {
             use commands::add::{HELP_INFO, exec};
             if arg_len < 2 {
                 eprintln_simple_help(HELP_INFO);
-                process::exit(1);
+                ret = Err(());
+            } else {
+                let nick_present: bool = arg_len > 2;
+                ret = exec(
+                    match nick_present {
+                        true => Some(args.get(2).unwrap().as_str()),
+                        false => None,
+                    },
+                    args.get(match nick_present {
+                        true => 3,
+                        false => 2,
+                    })
+                    .unwrap(),
+                );
             }
-            let nick_present: bool = arg_len > 2;
-            exec(
-                match nick_present {
-                    true => Some(args.get(2).unwrap().as_str()),
-                    false => None,
-                },
-                args.get(match nick_present {
-                    true => 3,
-                    false => 2,
-                })
-                .unwrap(),
-            );
+        }
+        "dir" => {
+            use commands::dir::{HELP_INFO, exec};
+            if arg_len < 2 {
+                eprintln_simple_help(HELP_INFO);
+                ret = Err(());
+            } else {
+                let quiet: bool = match args.get(3) {
+                    Some(arg) => arg == "-q" || arg == "--quiet",
+                    None => false,
+                };
+                ret = exec(args.get(2).unwrap(), quiet);
+            }
         }
         "init" => {
             use commands::init::{HELP_INFO, exec};
             if arg_len < 2 {
                 eprintln_simple_help(HELP_INFO);
-                process::exit(1);
+                ret = Err(());
+            } else {
+                ret = exec(&args[2], args.get(3), args.get(4));
             }
-            exec(&args[2], args.get(3), args.get(4));
         }
         "ls" => {
-            commands::ls::exec();
+            ret = commands::ls::exec();
         }
         "-h" | "--help" | "help" => {
             println_full_help();
@@ -52,7 +70,12 @@ fn main() {
         _ => {
             eprintln!("Unknown command '{}'", args[1]);
             eprintln_full_help();
-            process::exit(1);
+            ret = Err(());
         }
     }
+
+    std::process::exit(match ret {
+        Ok(_) => 0,
+        Err(_) => 1,
+    })
 }

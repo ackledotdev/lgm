@@ -35,8 +35,6 @@ git clone https://github.com/ackledotdev/lgm && cd lgm && cargo build --release 
 
 ### Shell integration setup
 
-**Note: The `init` command is implemented, but it relies on the `dir` command, which has not been implemented yet.**
-
 Add the appropriate line to your shell's startup file (e.g. `~/.bashrc`, `~/.zshrc`, etc.):
 
 Bash:

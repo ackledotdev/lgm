@@ -17,6 +17,8 @@ pub fn println_version_string() {
     println!("{}", build_version_string());
 }
 
+pub type FnReturn = Result<(), ()>;
+
 pub struct CommandInfo {
     pub usage: &'static str,
     pub description: &'static str,
@@ -48,6 +50,8 @@ pub fn build_full_help() -> String {
     full_help.push_str(&format!("\n\nUsage: {} <command> [options]\n\n", PKG_NAME));
     full_help.push_str(&format!("Commands:\n"));
     full_help.push_str(&build_cmd_help_line(commands::add::HELP_INFO));
+    full_help.push('\n');
+    full_help.push_str(&build_cmd_help_line(commands::dir::HELP_INFO));
     full_help.push('\n');
     full_help.push_str(&build_cmd_help_line(commands::init::HELP_INFO));
     full_help.push('\n');

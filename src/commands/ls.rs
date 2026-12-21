@@ -1,19 +1,19 @@
 use colored::Colorize;
 use std::path::PathBuf;
 
-use crate::{CommandInfo, RepoMap, RepoValidationError, list_repos, validate_repo};
+use crate::{list_repos, validate_repo, CommandInfo, FnReturn, RepoMap, RepoValidationError};
 
 pub const HELP_INFO: CommandInfo = CommandInfo {
     usage: "ls",
     description: "Show all tracked repositories",
 };
 
-pub fn exec() {
+pub fn exec() -> FnReturn {
     let repos: RepoMap = list_repos();
 
     if repos.is_empty() {
         println!("{}", "No repositories found.".yellow());
-        return;
+        return Ok(());
     }
 
     repos
@@ -36,4 +36,6 @@ pub fn exec() {
                 }
             );
         });
+
+    Ok(())
 }

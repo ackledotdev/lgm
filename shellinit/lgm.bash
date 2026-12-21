@@ -30,19 +30,15 @@ lgmcd() {
 			return 1
 	fi
 
-	if [[ -z "$REPO_PATH" ]] || [[ $LGM_STATUS_CODE -eq 2 ]]; then
+	if [[ $LGM_STATUS_CODE -eq 1 ]]; then
 			echo "lgmcd: No registered repository found with nickname '$NICKNAME'." >&2
 			return $LGM_STATUS_CODE
-	elif [[ ! -e "$REPO_PATH" ]] || [[ $LGM_STATUS_CODE -eq 3 ]]; then
+	elif [[ ! -e "$REPO_PATH" ]]; then
 			echo "lgmcd: Repository path '$REPO_PATH' does not exist." >&2
-			echo "$REPO_PATH"
-			return $LGM_STATUS_CODE
+			return 2
 	elif [[ ! -d "$REPO_PATH" ]]; then
 			echo "lgmcd: Repository path '$REPO_PATH' is not a directory." >&2
-			return 4
-	elif [[ $LGM_STATUS_CODE -eq 5 ]]; then
-			echo "lgmcd: Repository path '$REPO_PATH' does not contain a valid Git repository." >&2
-			return $LGM_STATUS_CODE
+			return 3
 	fi
 	$CD_COMMAND "$REPO_PATH"
 	if [[ $? -ne 0 ]]; then

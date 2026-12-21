@@ -1,11 +1,13 @@
-use crate::CommandInfo;
+use crate::{CommandInfo, FnReturn};
 
 pub const HELP_INFO: CommandInfo = CommandInfo {
     usage: "init <shell> [alias] [cd-command]",
     description: "Initialize shell integration",
 };
 
-pub fn exec(shell: &String, alias: Option<&String>, cd_command: Option<&String>) {
+pub fn exec(shell: &String, alias: Option<&String>, cd_command: Option<&String>) -> FnReturn {
+    let mut ret: FnReturn = Ok(());
+
     match shell.as_str() {
         "bash" => {
             let alias: &str = match alias {
@@ -24,9 +26,14 @@ pub fn exec(shell: &String, alias: Option<&String>, cd_command: Option<&String>)
                     .replace("%CD_COMMAND%", cd_command)
             );
         }
-        _ => eprintln!(
-            "Unsupported shell '{}'. Submit a feature request:\nhttps://github.com/ackledotdev/lgm/issues/new",
-            shell
-        ),
+        _ => {
+            eprintln!(
+                "Unsupported shell '{}'. Submit a feature request:\nhttps://github.com/ackledotdev/lgm/issues/new",
+                shell
+            );
+            ret = Err(());
+        }
     }
+
+    ret
 }

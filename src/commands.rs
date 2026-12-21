@@ -1,5 +1,5 @@
 pub mod add;
-// pub mod dir;
+pub mod dir;
 // pub mod fetch;
 pub mod init;
 pub mod ls;
