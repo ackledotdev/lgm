@@ -1,12 +1,11 @@
 [package]
 name = "lgm"
-version = "0.2.1-alpha"
+version = "0.2.2-alpha"
 edition = "2024"
 description = "A simple CLI tool to manage Git repositories"
 repository = "https://github.com/ackledotdev/lgm"
 license = "MIT"
 categories = ["command-line-utilities", "git"]
-exclude = ["shellinit/"]
 
 [[bin]]
 name = "lgm"
