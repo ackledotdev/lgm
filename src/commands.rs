@@ -5,6 +5,6 @@ pub mod init;
 pub mod ls;
 // pub mod pull;
 // pub mod push;
-// pub mod rm;
+pub mod rm;
 // pub mod stat;
 // pub mod sync;

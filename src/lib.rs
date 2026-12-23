@@ -161,3 +161,22 @@ pub fn add_repo(nickname: &str, path: &PathBuf) -> Result<(), String> {
     // Write the updated config
     write_config(&conf).map_err(|e| format!("Failed to write config: {}", e))
 }
+
+fn rm_repo(nickname: &str) -> Result<PathBuf, String> {
+    let mut conf: Config = load_config();
+
+    let repo: Option<PathBuf> = conf.repos.get(nickname).cloned();
+
+    // Check if the nickname exists
+    if repo.is_none() {
+        return Err(format!("No repository found with nickname '{}'.", nickname));
+    }
+
+    // Remove the repo
+    conf.repos.remove(nickname);
+    // Write the updated config
+    match write_config(&conf).map_err(|e| format!("Failed to write config: {}", e)) {
+        Ok(()) => Ok(repo.unwrap().to_path_buf()),
+        Err(e) => Err(e),
+    }
+}

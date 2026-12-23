@@ -64,6 +64,15 @@ fn main() {
         "ls" => {
             ret = commands::ls::exec();
         }
+        "rm" => {
+            use commands::rm::{HELP_INFO, exec};
+            if arg_len < 2 {
+                eprintln_simple_help(HELP_INFO);
+                ret = Err(());
+            } else {
+                ret = exec(args.get(2).unwrap());
+            }
+        }
         "-h" | "--help" | "help" => {
             println_full_help();
         }
